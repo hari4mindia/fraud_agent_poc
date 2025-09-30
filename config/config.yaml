@@ -1,0 +1,24 @@
+thresholds:
+  high: 0.90
+  medium: 0.60
+
+sagemaker:
+  enabled: false        # flip to true when your endpoint is ready
+  region: "eu-west-1"
+  endpoint_name: "fraud-xgb-endpoint"
+  timeout_secs: 5
+
+s3:
+  enabled: false        # flip to true when bucket is ready
+  bucket: "your-prefix-fraud-logs"
+  prefix: "decisions"   # will write to decisions/YYYY-MM-DD/
+
+hf:
+  enabled: false        # flip to true to use Hugging Face
+  model_id: "google/flan-t5-small"
+  max_new_tokens: 128
+  temperature: 0.1
+
+demo:
+  otp_mode: "prompt"    # "prompt" | "yes" | "no" (for deterministic runs)
+  what_if: false        # set true to also output alternatives at thresholds
